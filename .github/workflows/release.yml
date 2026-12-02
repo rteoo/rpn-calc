@@ -95,6 +95,8 @@ jobs:
             dist/rpn-calc-macos.zip
             dist/rpncalc-*.dmg
           if-no-files-found: error
+          # Keep the handoff available for release job re-runs.
+          retention-days: 30
 
       - name: Forget the signing keychain
         if: always() && env.SIGNING_KEYCHAIN != ''
@@ -129,6 +131,8 @@ jobs:
             dist/rpncalc-windows.zip
             dist/rpncalc-*-installer.exe
           if-no-files-found: error
+          # Keep the handoff available for release job re-runs.
+          retention-days: 30
 
   publish:
     permissions:
