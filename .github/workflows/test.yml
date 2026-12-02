@@ -73,3 +73,4 @@ jobs:
             dist/rpn-calc.app.zip
             dist/rpncalc-*.dmg
           if-no-files-found: error
+          retention-days: 7
